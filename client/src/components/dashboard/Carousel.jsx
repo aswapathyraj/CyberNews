@@ -50,9 +50,9 @@ const Carousel = () => {
     }, [isAutoPlaying, slides.length]);
 
     const goToSlide = (index) => {
-    setCurrentSlide(index);
-    setIsAutoPlaying(false); // Pause auto-play briefly
-    setTimeout(() => setIsAutoPlaying(true), 5000); // Resume after 5 seconds
+        setCurrentSlide(index);
+        setIsAutoPlaying(false);
+        setTimeout(() => setIsAutoPlaying(true), 5000);
     };
 
     return (
@@ -62,7 +62,7 @@ const Carousel = () => {
             onMouseLeave={() => setIsAutoPlaying(true)}
         >
             {/* Carousel Container */}
-            <div className="relative h-64 sm:h-80 lg:h-96">
+            <div className="relative h-52 sm:h-60 lg:h-72">
                 {slides.map((slide, index) => (
                     <div
                         key={slide.id}
@@ -86,14 +86,14 @@ const Carousel = () => {
                         </div>
 
                         {/* Content */}
-                        <div className="relative h-full flex flex-col justify-center px-8 sm:px-12 lg:px-16 text-white">
-                            <span className="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-semibold tracking-wider mb-4 w-fit">
+                        <div className="relative h-full flex flex-col justify-center px-6 sm:px-10 lg:px-14 text-white">
+                            <span className="inline-block px-2.5 py-0.5 bg-white/20 backdrop-blur-sm rounded-full text-[10px] sm:text-xs font-semibold tracking-wider mb-3 w-fit">
                                 {slide.tag}
                             </span>
-                            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3 leading-tight">
+                            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-2 leading-tight">
                                 {slide.title}
                             </h2>
-                            <p className="text-sm sm:text-base lg:text-lg text-white/90 max-w-lg">
+                            <p className="text-xs sm:text-sm lg:text-base text-white/90 max-w-lg">
                                 {slide.description}
                             </p>
                         </div>
@@ -101,16 +101,16 @@ const Carousel = () => {
                 ))}
             </div>
 
-            {/* Dots Indicator */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+            {/* Bar Indicators */}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5">
                 {slides.map((_, index) => (
                     <button
                         key={index}
                         onClick={() => goToSlide(index)}
-                        className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                        className={`h-1 rounded-full transition-all duration-300 ${
                             index === currentSlide 
                                 ? 'bg-white w-8' 
-                                : 'bg-white/50 hover:bg-white/75'
+                                : 'bg-white/50 hover:bg-white/75 w-4'
                         }`}
                     />
                 ))}

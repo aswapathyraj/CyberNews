@@ -111,56 +111,52 @@ const LatestNews = () => {
                                 </span>
                             </div>
 
-                            <div className="p-3">
+                            <div className="p-3 pb-10">
                                 {/* Title */}
-                                <h3 className="text-xs font-semibold text-gray-900 dark:text-white mb-2 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors pr-6 leading-tight">
+                                <h3 className="text-xs font-semibold text-gray-900 dark:text-white mb-2 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-tight">
                                     {article.title}
                                 </h3>
 
-                                {/* Meta Info and Bookmark */}
-                                <div className="flex items-center justify-between">
-                                    <div className="flex items-center gap-2 text-[10px] text-gray-500 dark:text-gray-400">
-                                        <div className="flex items-center gap-1">
-                                            <Calendar size={11} />
-                                            <span>{new Date(article.date).toLocaleDateString('en-US', { 
-                                                month: 'short', 
-                                                day: 'numeric', 
-                                                year: 'numeric' 
-                                            })}</span>
-                                        </div>
-                                        <div className="flex items-center gap-1">
-                                            <Clock size={11} />
-                                            <span>{article.readTime}</span>
-                                        </div>
+                                {/* Meta Info */}
+                                <div className="flex items-center gap-2 text-[10px] text-gray-500 dark:text-gray-400">
+                                    <div className="flex items-center gap-1">
+                                        <Calendar size={11} />
+                                        <span>{new Date(article.date).toLocaleDateString('en-US', { 
+                                            month: 'short', 
+                                            day: 'numeric', 
+                                            year: 'numeric' 
+                                        })}</span>
                                     </div>
-
-                                    {/* Bookmark Button */}
-                                    <button
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            toggleBookmark(article.id);
-                                        }}
-                                        className={`p-1 rounded-md transition-all duration-200 ${
-                                            isBookmarked
-                                                ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20'
-                                                : 'text-gray-400 dark:text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20'
-                                        }`}
-                                    >
-                                        <Bookmark 
-                                            size={14} 
-                                            fill={isBookmarked ? 'currentColor' : 'none'}
-                                        />
-                                    </button>
-                                </div>
-
-                                {/* Read More Button (appears on hover) */}
-                                <div className={`mt-2 flex items-center gap-1.5 text-[11px] font-medium text-blue-600 dark:text-blue-400 transition-all duration-300 ${
-                                    isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
-                                }`}>
-                                    Read More
-                                    <ArrowRight size={12} className={isHovered ? 'translate-x-0' : '-translate-x-2'} />
+                                    <div className="flex items-center gap-1">
+                                        <Clock size={11} />
+                                        <span>{article.readTime}</span>
+                                    </div>
                                 </div>
                             </div>
+
+                            {/* Read More - Bottom Left */}
+                            <div className="absolute bottom-3 left-3 flex items-center gap-1 text-[11px] font-medium text-blue-600 dark:text-blue-400">
+                                Read More
+                                <ArrowRight size={12} />
+                            </div>
+
+                            {/* Bookmark Button - Bottom Right */}
+                            <button
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    toggleBookmark(article.id);
+                                }}
+                                className={`absolute bottom-3 right-3 p-1 rounded-md transition-all duration-200 ${
+                                    isBookmarked
+                                        ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20'
+                                        : 'text-gray-400 dark:text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20'
+                                }`}
+                            >
+                                <Bookmark 
+                                    size={14} 
+                                    fill={isBookmarked ? 'currentColor' : 'none'}
+                                />
+                            </button>
                         </div>
                     );
                 })}
